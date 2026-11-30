@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS 4.0 | 高頻日常實用工具箱</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(23, 32, 51, 0.8);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --warning: #fbbf24;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .pulse-orb {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 14px var(--primary);
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .pill-badge {
+            font-size: 0.72rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(0, 242, 254, 0.14);
+            color: var(--primary);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            font-weight: 600;
+        }
+
+        .grid-container {
+            max-width: 1220px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .span-6 { grid-column: span 6; }
+        @media (max-width: 920px) {
+            .span-6 { grid-column: span 12; }
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .card-top h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        input, select {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.58rem 0.75rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .btn-action {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #090d16;
+            border: none;
+            padding: 0.58rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.45rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary);
+        }
+
+        /* 1. 每日飲水打卡 */
+        .water-cups {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+            margin: 0.8rem 0 1rem 0;
+        }
+
+        .cup-btn {
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.65rem 0.4rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .cup-btn.filled {
+            background: rgba(0, 242, 254, 0.18);
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.4rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* 2. 日常倒數計時器 */
+        .timer-box {
+            text-align: center;
+            padding: 0.4rem 0;
+        }
+
+        .timer-num {
+            font-size: 2.3rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--primary);
+            margin: 0.4rem 0 0.8rem 0;
+        }
+
+        .timer-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        /* 3. 單價與折扣換算 */
+        .calc-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.7rem;
+            margin-bottom: 0.9rem;
+        }
+
+        @media (max-width: 560px) {
+            .calc-row { grid-template-columns: 1fr; }
+        }
+
+        .result-strip {
+            background: rgba(9, 13, 22, 0.65);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .result-strip strong {
+            color: var(--success);
+            font-size: 1.05rem;
+        }
+
+        /* 4. 今日隨手記帳 */
+        .expense-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr auto;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        @media (max-width: 650px) {
+            .expense-form { grid-template-columns: 1fr 1fr; }
+        }
+
+        .exp-list {
+            max-height: 130px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .exp-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 13, 22, 0.55);
+            padding: 0.5rem 0.75rem;
+            border-radius: 9px;
+            font-size: 0.86rem;
+        }
+
+        /* 5. 出門防呆清單 */
+        .check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .check-item {
+            background: rgba(9, 13, 22, 0.55);
+            border: 1px solid var(--card-border);
+            padding: 0.6rem 0.75rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .check-item.done {
+            opacity: 0.55;
+            text-decoration: line-through;
+            border-color: var(--success);
+        }
+
+        /* 6. 原生聲學儀 */
+        .sound-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.7rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.9rem 0.4rem;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        .sound-btn.playing {
+            background: rgba(0, 242, 254, 0.18);
+            border-color: var(--primary);
+        }
+
+        .wave-bar-wrap {
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: rgba(9, 13, 22, 0.55);
+            border-radius: 10px;
+        }
+
+        .w-bar {
+            width: 4px;
+            height: 5px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: height 0.15s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="pulse-orb"></div>
+            <div>
+                <h1>LifeOS 4.0 日常高頻工具箱</h1>
+                <p>每天都會用到的 6 個實用小工具・不靠製造災害感</p>
+            </div>
+        </div>
+        <span class="pill-badge">高頻日常・微教育</span>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. 每日飲水打卡 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>💧 每日飲水進度打卡</h2>
+                    <span class="pill-badge">健康習慣</span>
+                </div>
+                <p style="font-size:0.84rem; color:var(--text-muted);">
+                    每杯 250 ml，目標 2000 ml。分次補水比一次灌大量更容易被身體吸收。
+                </p>
+                <div class="water-cups" id="water-cups"></div>
+            </div>
+            <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.86rem;">
+                    <span>今日已喝：<strong id="water-ml" style="color:var(--primary);">500 ml</strong></span>
+                    <span id="water-pct">25%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="water-bar" style="width:25%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 日常倒數計時器 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>⏱️ 日常與學習倒數計時</h2>
+                    <span class="pill-badge">時間節律</span>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-num" id="t-display">15:00</div>
+                    <div class="timer-presets">
+                        <button class="btn-ghost" onclick="pickTime(300)">5 分鐘</button>
+                        <button class="btn-ghost" onclick="pickTime(900)">15 分鐘</button>
+                        <button class="btn-ghost" onclick="pickTime(1500)">25 分鐘</button>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; gap:0.6rem;">
+                <button class="btn-action" style="flex:1;" id="t-toggle" onclick="toggleClock()">開始</button>
+                <button class="btn-ghost" onclick="resetClock()">重置</button>
+            </div>
+        </section>
+
+        <!-- 3. 單價與折扣換算 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>🏷️ 單價與折扣即時換算</h2>
+                    <span class="pill-badge">理性消費</span>
+                </div>
+                <div class="calc-row">
+                    <div>
+                        <label>標價（元）</label>
+                        <input type="number" id="c-price" value="50" min="0" step="0.5" oninput="calcDeal()">
+                    </div>
+                    <div>
+                        <label>重量/容量（g或ml）</label>
+                        <input type="number" id="c-gram" value="250" min="1" oninput="calcDeal()">
+                    </div>
+                    <div>
+                        <label>折扣（例如 8 折填 8）</label>
+                        <input type="number" id="c-disc" value="10" min="1" max="10" step="0.5" oninput="calcDeal()">
+                    </div>
+                </div>
+            </div>
+            <div class="result-strip">
+                <span>折後每 100 單位單價</span>
+                <strong id="c-out">$20.00</strong>
+            </div>
+        </section>
+
+        <!-- 4. 今日隨手記帳 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>🧾 今日隨手花費記錄</h2>
+                    <span class="pill-badge">本機自動存檔</span>
+                </div>
+                <div class="expense-form">
+                    <input type="text" id="e-name" placeholder="項目（如：午餐、車資）" onkeypress="if(event.key==='Enter') addExp()">
+                    <input type="number" id="e-amt" placeholder="金額" min="0" step="0.5" onkeypress="if(event.key==='Enter') addExp()">
+                    <select id="e-type">
+                        <option value="必要">必要開支</option>
+                        <option value="彈性">彈性消費</option>
+                    </select>
+                    <button class="btn-action" onclick="addExp()">記一筆</button>
+                </div>
+                <div class="exp-list" id="exp-list"></div>
+            </div>
+            <div class="result-strip">
+                <span>今日花費合計</span>
+                <strong id="exp-total">$0.0</strong>
+            </div>
+        </section>
+
+        <!-- 5. 出門防呆清單 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>🎒 出門前快速確認清單</h2>
+                    <span class="pill-badge">生活習慣</span>
+                </div>
+                <div class="check-grid" id="go-list">
+                    <div class="check-item" onclick="toggleGo(this)">🔑 鑰匙 / 門禁卡</div>
+                    <div class="check-item" onclick="toggleGo(this)">📱 手機 / 行動電源</div>
+                    <div class="check-item" onclick="toggleGo(this)">💳 證件 / 錢包 / 交通卡</div>
+                    <div class="check-item" onclick="toggleGo(this)">☂️ 雨傘 / 環保袋</div>
+                </div>
+            </div>
+            <button class="btn-ghost" onclick="resetGo()">一鍵全部取消勾選</button>
+        </section>
+
+        <!-- 6. 原生聲學儀 -->
+        <section class="card span-6">
+            <div>
+                <div class="card-top">
+                    <h2>🎧 專注與放鬆白噪音</h2>
+                    <span class="pill-badge">零音檔合成</span>
+                </div>
+                <div class="sound-grid">
+                    <button class="sound-btn" id="s-rain" onclick="playNoise('rain')">🌧️ 雨聲</button>
+                    <button class="sound-btn" id="s-wave" onclick="playNoise('wave')">🌊 海浪</button>
+                    <button class="sound-btn" id="s-tone" onclick="playNoise('tone')">🧠 專注音</button>
+                </div>
+            </div>
+            <div class="wave-bar-wrap" id="wave-box"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. 飲水打卡（8杯 x 250ml = 2000ml）
+        let filledCups = 2;
+        const cupsWrap = document.getElementById('water-cups');
+        for (let i = 1; i <= 8; i++) {
+            const btn = document.createElement('button');
+            btn.className = `cup-btn ${i <= filledCups ? 'filled' : ''}`;
+            btn.textContent = `第 ${i} 杯`;
+            btn.onclick = () => {
+                filledCups = (filledCups === i) ? i - 1 : i;
+                renderWater();
+            };
+            cupsWrap.appendChild(btn);
+        }
+        function renderWater() {
+            document.querySelectorAll('.cup-btn').forEach((b, idx) => {
+                b.classList.toggle('filled', idx < filledCups);
+            });
+            const ml = filledCups * 250;
+            const pct = Math.round((ml / 2000) * 100);
+            document.getElementById('water-ml').textContent = `${ml} ml`;
+            document.getElementById('water-pct').textContent = `${pct}%`;
+            document.getElementById('water-bar').style.width = `${pct}%`;
+        }
+        renderWater();
+
+        // 2. 日常倒數計時器
+        let secLeft = 900;
+        let clockTimer = null;
+        let clockRunning = false;
+
+        function fmtTime(s) {
+            const m = String(Math.floor(s / 60)).padStart(2, '0');
+            const r = String(s % 60).padStart(2, '0');
+            return `${m}:${r}`;
+        }
+        function pickTime(s) {
+            clearInterval(clockTimer);
+            clockRunning = false;
+            document.getElementById('t-toggle').textContent = '開始';
+            secLeft = s;
+            document.getElementById('t-display').textContent = fmtTime(secLeft);
+        }
+        function toggleClock() {
+            const btn = document.getElementById('t-toggle');
+            if (clockRunning) {
+                clearInterval(clockTimer);
+                clockRunning = false;
+                btn.textContent = '繼續';
+            } else {
+                clockRunning = true;
+                btn.textContent = '暫停';
+                clockTimer = setInterval(() => {
+                    if (secLeft > 0) {
+                        secLeft--;
+                        document.getElementById('t-display').textContent = fmtTime(secLeft);
+                    } else {
+                        clearInterval(clockTimer);
+                        clockRunning = false;
+                        btn.textContent = '開始';
+                        alert('⏰ 時間到！');
+                    }
+                }, 1000);
+            }
+        }
+        function resetClock() { pickTime(900); }
+        document.getElementById('t-display').textContent = fmtTime(secLeft);
+
+        // 3. 單價與折扣換算
+        function calcDeal() {
+            const p = parseFloat(document.getElementById('c-price').value) || 0;
+            const g = parseFloat(document.getElementById('c-gram').value) || 1;
+            const d = parseFloat(document.getElementById('c-disc').value) || 10;
+            const finalPrice = p * (d / 10);
+            const per100 = (finalPrice / g) * 100;
+            document.getElementById('c-out').textContent = `$${per100.toFixed(2)}`;
+        }
+        calcDeal();
+
+        // 4. 今日隨手記帳
+        let exps = JSON.parse(localStorage.getItem('lifeos4_exps')) || [
+            { name: '早餐咖啡與三明治', amt: 28, type: '必要' }
+        ];
+        function renderExp() {
+            const list = document.getElementById('exp-list');
+            list.innerHTML = '';
+            let sum = 0;
+            exps.forEach((e, idx) => {
+                sum += e.amt;
+                const row = document.createElement('div');
+                row.className = 'exp-item';
+                row.innerHTML = `
+                    <span><strong>${e.name}</strong> <small style="color:var(--text-muted);">(${e.type})</small></span>
+                    <span>
+                        <strong style="color:var(--warning);">$${e.amt.toFixed(1)}</strong>
+                        <button onclick="delExp(${idx})" style="background:none;border:none;color:#94a3b8;margin-left:8px;cursor:pointer;">✕</button>
+                    </span>
+                `;
+                list.appendChild(row);
+            });
+            document.getElementById('exp-total').textContent = `$${sum.toFixed(1)}`;
+            localStorage.setItem('lifeos4_exps', JSON.stringify(exps));
+        }
+        function addExp() {
+            const nameEl = document.getElementById('e-name');
+            const amtEl = document.getElementById('e-amt');
+            const typeEl = document.getElementById('e-type');
+            const amt = parseFloat(amtEl.value);
+            if (!nameEl.value.trim() || !(amt > 0)) return;
+            exps.unshift({ name: nameEl.value.trim(), amt, type: typeEl.value });
+            nameEl.value = '';
+            amtEl.value = '';
+            renderExp();
+        }
+        function delExp(idx) {
+            exps.splice(idx, 1);
+            renderExp();
+        }
+        renderExp();
+
+        // 5. 出門防呆清單
+        function toggleGo(el) { el.classList.toggle('done'); }
+        function resetGo() {
+            document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+        }
+
+        // 6. 原生白噪音
+        let ctx = null, srcNode = null, activeKind = null, animTimer = null;
+        const waveBox = document.getElementById('wave-box');
+        for (let i = 0; i < 24; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'w-bar';
+            waveBox.appendChild(bar);
+        }
+        function playNoise(kind) {
+            document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('playing'));
+            if (srcNode) { srcNode.disconnect(); srcNode = null; }
+            clearInterval(animTimer);
+            document.querySelectorAll('.w-bar').forEach(b => b.style.height = '5px');
+
+            if (activeKind === kind) { activeKind = null; return; }
+            activeKind = kind;
+            document.getElementById(`s-${kind}`).classList.add('playing');
+
+            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+            if (kind === 'tone') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 210;
+                gain.gain.value = 0.06;
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                srcNode = gain;
+            } else {
+                const len = 2 * ctx.sampleRate;
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = buf.getChannelData(0);
+                let last = 0, b0=0, b1=0, b2=0;
+                for (let i = 0; i < len; i++) {
+                    const w = Math.random() * 2 - 1;
+                    if (kind === 'rain') {
+                        b0 = 0.997 * b0 + w * 0.029;
+                        b1 = 0.985 * b1 + w * 0.032;
+                        b2 = 0.950 * b2 + w * 0.048;
+                        data[i] = (b0 + b1 + b2 + w * 0.02) * 0.35;
+                    } else {
+                        last = (last + 0.02 * w) / 1.02;
+                        data[i] = last * 0.25;
+                    }
+                }
+                const node = ctx.createBufferSource();
+                node.buffer = buf;
+                node.loop = true;
+                node.connect(ctx.destination);
+                node.start(0);
+                srcNode = node;
+            }
+            animTimer = setInterval(() => {
+                document.querySelectorAll('.w-bar').forEach(b => {
+                    b.style.height = `${Math.floor(Math.random() * 20) + 4}px`;
+                });
+            }, 140);
+        }
+    </script>
+</body>
+</html>
